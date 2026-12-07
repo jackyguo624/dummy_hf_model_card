@@ -19,9 +19,11 @@ metrics:
 
 An English speech recognition model in the Transformers-native Qwen3-ASR format. It is fine-tuned from
 [Musci-ASR-qwen-1019](https://huggingface.co/Musci-research/Musci-ASR-qwen-1019), itself a fine-tune of
-[Qwen/Qwen3-ASR-1.7B-hf](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf). Supervised training on a large
-pseudo-labelled corpus was followed by GSPO reinforcement learning on in-domain speech, with a LoRA adapter
-merged into the released weights.
+[Qwen/Qwen3-ASR-1.7B-hf](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf). Training combines supervised
+fine-tuning (SFT) using our in-house data selection framework
+([SURE-Tagger](https://arxiv.org/abs/2610.32198)) with **GSPO** reinforcement learning driven by our
+in-house reward mechanism—combining standard WER-related rewards with in-house reward signals such as
+[READ](https://arxiv.org/abs/2606.04680)—with the resulting LoRA adapter merged into the released weights.
 
 - **Architecture and size.** Qwen3-ASR, 2,038,052,480 parameters (2.04B, as the Open ASR Leaderboard's
   `run_eval.py` counts them). The `1.7B` in the upstream name undercounts.
@@ -103,14 +105,22 @@ The model was trained in the `qwen-asr` package's checkpoint format and converte
 
 ## Training
 
-Supervised fine-tuning from Musci-ASR-qwen-1019 on pseudo-labelled English speech, then GSPO reinforcement learning
-with a LoRA adapter merged into the weights.
+The model is trained from `Musci-ASR-qwen-1019` in two stages:
+
+- **Stage 1 — Supervised Fine-Tuning (SFT):** Fine-tuned on pseudo-labelled English speech curated with our
+  in-house targeted data selection method, **[SURE-Tagger](https://arxiv.org/abs/2610.32198)** (*Structured
+  Speech Representations for Compositional Evaluation and Targeted Data Selection*).
+- **Stage 2 — Reinforcement Learning (GSPO):** Further optimized with **GSPO** reinforcement learning using
+  our in-house reward mechanism—combining standard WER-related rewards with custom in-house rewards such as
+  **[READ](https://arxiv.org/abs/2606.04680)** (*Read What You Hear: Reference-Free Hypotheses Evaluation with
+  Acoustic Discrepancy*)—trained via a LoRA adapter that is merged into the released weights.
 
 ### Training data
 
 The training splits of LibriSpeech, AMI, Earnings22, GigaSpeech, SPGISpeech, URGENT 2024, Voice Arena Monsoon and
-VoxPopuli, plus internal English data. No test split of any evaluation set was used, and the training data was
-checked for overlap with them.
+VoxPopuli, plus internal English data curated with our in-house [SURE-Tagger](https://arxiv.org/abs/2610.32198)
+data selection method. No test split of any evaluation set was used, and the training data was checked for
+overlap with them.
 
 ## Limitations
 
