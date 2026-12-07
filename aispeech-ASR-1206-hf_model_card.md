@@ -23,8 +23,6 @@ An English speech recognition model in the Transformers-native Qwen3-ASR format.
 pseudo-labelled corpus was followed by GSPO reinforcement learning on in-domain speech, with a LoRA adapter
 merged into the released weights.
 
-**No test split of any evaluation set was used at any training stage** (see [Training data](#training-data)).
-
 - **Architecture and size.** Qwen3-ASR, 2,038,052,480 parameters (2.04B, as the Open ASR Leaderboard's
   `run_eval.py` counts them). The `1.7B` in the upstream name undercounts.
 - **Precision.** bfloat16, one safetensors file of 4.08 GB. This is not a quantization: the model was
@@ -58,14 +56,6 @@ Averages are plain means of the per-set WERs, as the leaderboard averages them; 
 
 Earnings22-Cleaned-AA-chunked ships 341 chunks that merge into 6 calls, and it is scored per call, as the
 leaderboard does.
-
-Accented English, on public sets outside the leaderboard average (same harness and settings):
-
-| Dataset | WER (%) | RTFx |
-| --- | ---: | ---: |
-| L2-ARCTIC, read speech of 24 non-native speakers (6,710 utterances) | 6.44 | 446.6 |
-| EdAcc validation, conversational turns up to 30 s (9,562) | 12.29 | 134.9 |
-| EdAcc test, conversational turns up to 30 s (8,934) | 14.14 | 141.3 |
 
 ## Usage
 

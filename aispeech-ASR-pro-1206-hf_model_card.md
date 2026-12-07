@@ -50,7 +50,7 @@ lossless Transformers-native conversion of these exact files.
    carry more than half of its votes. Each view is aligned to the pivot on its own, so every slot then goes to
    the pivot's word whatever the remaining views write, and step 4 returns the pivot's transcript. The views
    still to come skip that utterance, and the output is the one the vote of all 20 views would give.
-   Checked on the A800 decodes of all 20 views on the nine test sets and the three proxy sets: of 100,649 utterances, 83,692 are decided this way once every view has run, and the vote of all views gave every one of them the pivot's transcript.
+   Checked on the A800 decodes of all 20 views on the nine test sets. Of their 75,443 utterances, 66,124 are decided this way once every view has run, and the vote of all views gave every one of them the pivot's transcript.
 
 The same settings are used for every utterance and every dataset. No dataset name, per-dataset prompt or
 vocabulary list is used.
@@ -100,14 +100,6 @@ leaderboard.** The ishiki-asr-1.0 column is the pivot model alone, run through t
 | LibriSpeech test.clean | 0.86 | 0.90 |
 | LibriSpeech test.other | 1.76 | 1.82 |
 | **Average of the 9 public sets** | **3.57** | 3.74 |
-
-Accented English, on public sets outside the leaderboard average:
-
-| Dataset | WER (%) | ishiki-asr-1.0 alone |
-| --- | ---: | ---: |
-| L2-ARCTIC, read speech of 24 non-native speakers (6,710 utterances) | 6.17 | 6.32 |
-| EdAcc validation, conversational turns up to 30 s (9,562) | 11.93 | 12.12 |
-| EdAcc test, conversational turns up to 30 s (8,934) | 13.56 | 13.83 |
 
 ## Speed
 
