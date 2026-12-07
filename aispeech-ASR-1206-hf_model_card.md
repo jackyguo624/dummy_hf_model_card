@@ -22,7 +22,7 @@ An English speech recognition model in the Transformers-native Qwen3-ASR format.
 [Qwen/Qwen3-ASR-1.7B-hf](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf). Training combines supervised
 fine-tuning (SFT) leveraging the [SURE-Tagger](https://arxiv.org/abs/2610.32198) data selection framework with
 **GSPO** reinforcement learning using a composite reward design—combining standard WER-related rewards with
-reference-free reward signals inspired by [READ](https://arxiv.org/abs/2606.04680)—with the resulting LoRA
+additional reward signals inspired by [READ](https://arxiv.org/abs/2606.04680)—with the resulting LoRA
 adapter merged into the released weights.
 
 - **Architecture and size.** Qwen3-ASR, 2,038,052,480 parameters (2.04B, as the Open ASR Leaderboard's
